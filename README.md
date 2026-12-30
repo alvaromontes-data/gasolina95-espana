@@ -22,7 +22,7 @@ Tras probar varios algoritmos, entre ellos Random Forest y SVR, comparé tres re
 
 Me quedé con Gradient Boosting por su menor error medio. En esta comparación partí del precio real de la semana anterior en cada paso. **No evalué por separado el error a una y a dos semanas.**
 
-En las semanas anteriores al desarrollo del modelo, tuvo lugar un cambio importante que propició un mayor error en las predicciones: el fin de la rebaja del IVA, del 21 al 10%, que se aplicó en España. Aunque esta variable era conocida, decidí comprobar cómo respondía el modelo sin introducirla. Una mejora para el proyecto podría incluir una variable dummie o una función condicional, que represente qué porcentaje de IVA se debe aplicar en cada periodo.
+El error de predicción aumentó al terminar la rebaja del IVA de la gasolina, cuando el tipo pasó del 10 % al 21 %. Aunque conocía el cambio de antemano, decidí comprobar cómo respondía el modelo sin indicárselo. Una posible mejora sería incluir el tipo de IVA aplicable a cada semana como variable del modelo.
 
 ## Informe de Power BI
 
@@ -34,13 +34,23 @@ Cargué los resultados en PostgreSQL y conecté Power BI para comparar los model
 
 ## Cómo recorrer el proyecto
 
-1. [Investigación inicial](01_investigacion/investigacion.docx). Mis notas sobre los componentes del precio y las fuentes de datos. Se conserva en su formato original como documento de trabajo, sin haber sido elaborado como una memoria formal de resultados.
+1. [Investigación inicial](01_investigacion/investigacion.docx). Aquí fui anotando qué factores influyen en el precio y qué fuentes podía utilizar. Son mis notas de trabajo originales, no una memoria final.
 2. [ETL y experimentos](02_datos_y_modelos/01_ETL.ipynb). Preparación de las series y pruebas de modelos. La comparativa está en el apartado 4.
 3. [Modelo final](02_datos_y_modelos/02_modelo_final.ipynb). Predicción a dos semanas, preparación de los datos para Power BI y carga en PostgreSQL.
 4. [Esquema SQL](03_sql/base_de_datos.sql). Tablas y vista que une los precios históricos con las predicciones.
 
-Los cuadernos conservan las salidas de las prácticas. Para repetir las pruebas, abre Jupyter en `02_datos_y_modelos`, junto al Excel del boletín. Las cotizaciones se descargan con `yfinance` al ejecutar el código, por lo que los resultados pueden cambiar.
+## Cómo ejecutar los cuadernos
+
+Los cuadernos conservan las salidas de las prácticas. Para repetir las pruebas, abre Jupyter en `02_datos_y_modelos/`. Puedes usar el Excel incluido en esa carpeta sin volver a descargarlo.
+
+**El histórico de precios de la gasolina se actualiza manualmente.** Si quieres incorporar las últimas semanas:
+
+1. Entra en el [boletín de la Comisión Europea](https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en) y descarga *Price developments 2005 onwards (xlsx)*, en la sección *Price developments*.
+2. Sustituye el Excel de `02_datos_y_modelos/` por el nuevo y conserva el nombre del archivo original.
+3. Ejecuta primero [01_ETL.ipynb](02_datos_y_modelos/01_ETL.ipynb) y después [02_modelo_final.ipynb](02_datos_y_modelos/02_modelo_final.ipynb).
+
+Las cotizaciones de Yahoo Finance sí se descargan automáticamente con `yfinance` al ejecutar el código. Por eso, los resultados pueden cambiar aunque uses el mismo Excel.
 
 La carga en PostgreSQL requiere un `config.json` local, que no se incluye. Antes de cargar los datos hay que comprobar que los nombres de las tablas y columnas coincidan con el esquema. **El script SQL empieza eliminando tablas.** Utiliza una base de pruebas vacía.
 
-La carpeta de Power BI incluye las capturas y el diseño del informe. Para usarlo de forma interactiva hace falta el modelo de datos original, que queda fuera del repositorio junto con la conexión al servidor.
+La carpeta de Power BI incluye las capturas y el diseño del informe. Para usarlo de forma interactiva hace falta el modelo de datos original. El repositorio no incluye ese modelo ni la conexión al servidor de la empresa.
