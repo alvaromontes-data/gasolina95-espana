@@ -20,9 +20,9 @@ Tras probar varios algoritmos, entre ellos Random Forest y SVR, comparé tres re
 | Bayesian Ridge | 1,07 |
 | Gradient Boosting | **1,04** |
 
-Me quedé con Gradient Boosting por su menor error medio. La ventaja sobre Bayesian Ridge fue de apenas 0,03 céntimos por litro. En esta comparación partí del precio real de la semana anterior en cada paso. **No evalué por separado el error a una y a dos semanas.**
+Me quedé con Gradient Boosting por su menor error medio. En esta comparación partí del precio real de la semana anterior en cada paso. **No evalué por separado el error a una y a dos semanas.**
 
-Aunque conocía la fecha de fin de la rebaja del IVA, decidí comprobar cómo respondía el modelo sin introducirla como variable. Una mejora sería incorporar los cambios fiscales anunciados con antelación.
+En las semanas anteriores al desarrollo del modelo, tuvo lugar un cambio importante que propició un mayor error en las predicciones: el fin de la rebaja del IVA, del 21 al 10%, que se aplicó en España. Aunque esta variable era conocida, decidí comprobar cómo respondía el modelo sin introducirla. Una mejora para el proyecto podría incluir una variable dummie o una función condicional, que represente qué porcentaje de IVA se debe aplicar en cada periodo.
 
 ## Informe de Power BI
 
@@ -34,7 +34,7 @@ Cargué los resultados en PostgreSQL y conecté Power BI para comparar los model
 
 ## Cómo recorrer el proyecto
 
-1. [Investigación inicial](01_investigacion/investigacion.docx). Mis notas sobre los componentes del precio y las fuentes de datos.
+1. [Investigación inicial](01_investigacion/investigacion.docx). Mis notas sobre los componentes del precio y las fuentes de datos. Se conserva en su formato original como documento de trabajo, sin haber sido elaborado como una memoria formal de resultados.
 2. [ETL y experimentos](02_datos_y_modelos/01_ETL.ipynb). Preparación de las series y pruebas de modelos. La comparativa está en el apartado 4.
 3. [Modelo final](02_datos_y_modelos/02_modelo_final.ipynb). Predicción a dos semanas, preparación de los datos para Power BI y carga en PostgreSQL.
 4. [Esquema SQL](03_sql/base_de_datos.sql). Tablas y vista que une los precios históricos con las predicciones.
