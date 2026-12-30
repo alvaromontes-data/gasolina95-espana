@@ -1,0 +1,394 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "1cce784e66bc431b90c0",
+  "position": {
+    "x": 0,
+    "y": 141.25,
+    "z": 1000,
+    "height": 399.866252686888,
+    "width": 1280.305708144256,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "public EVALUACION_MODELOS"
+                            }
+                          },
+                          "Name": "Variación",
+                          "Property": "FECHA"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Año"
+                }
+              },
+              "queryRef": "public EVALUACION_MODELOS.FECHA.Variación.Jerarquía de fechas.Año",
+              "nativeQueryRef": "FECHA Año",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "public EVALUACION_MODELOS"
+                            }
+                          },
+                          "Name": "Variación",
+                          "Property": "FECHA"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Trimestre"
+                }
+              },
+              "queryRef": "public EVALUACION_MODELOS.FECHA.Variación.Jerarquía de fechas.Trimestre",
+              "nativeQueryRef": "FECHA Trimestre",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "public EVALUACION_MODELOS"
+                            }
+                          },
+                          "Name": "Variación",
+                          "Property": "FECHA"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Mes"
+                }
+              },
+              "queryRef": "public EVALUACION_MODELOS.FECHA.Variación.Jerarquía de fechas.Mes",
+              "nativeQueryRef": "FECHA Mes",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "public EVALUACION_MODELOS"
+                            }
+                          },
+                          "Name": "Variación",
+                          "Property": "FECHA"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Día"
+                }
+              },
+              "queryRef": "public EVALUACION_MODELOS.FECHA.Variación.Jerarquía de fechas.Día",
+              "nativeQueryRef": "FECHA Día",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "public EVALUACION_MODELOS"
+                        }
+                      },
+                      "Property": "GASOLINA95_PVP_REAL"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(public EVALUACION_MODELOS.GASOLINA95_PVP_REAL)",
+              "nativeQueryRef": "Promedio de GASOLINA95_PVP_REAL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TABLA_MEDIDAS"
+                    }
+                  },
+                  "Property": "test_ridge"
+                }
+              },
+              "queryRef": "TABLA_MEDIDAS.prediccion_ridge",
+              "nativeQueryRef": "test_ridge"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TABLA_MEDIDAS"
+                    }
+                  },
+                  "Property": "test_bayesian_ridge"
+                }
+              },
+              "queryRef": "TABLA_MEDIDAS.prediccion_bayesian_ridge",
+              "nativeQueryRef": "test_bayesian_ridge"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TABLA_MEDIDAS"
+                    }
+                  },
+                  "Property": "test_gradient_boosting"
+                }
+              },
+              "queryRef": "TABLA_MEDIDAS.prediccion_gradient_boosting",
+              "nativeQueryRef": "test_gradient_boosting"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "zoom": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showOnValueAxis": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(public EVALUACION_MODELOS.GASOLINA95_PVP_REAL)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0000FF'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TABLA_MEDIDAS.prediccion_ridge"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00FF00'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TABLA_MEDIDAS.prediccion_bayesian_ridge"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FF0000'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TABLA_MEDIDAS.prediccion_gradient_boosting"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TABLA_MEDIDAS.prediccion_ridge"
+          }
+        },
+        {
+          "properties": {
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TABLA_MEDIDAS.prediccion_bayesian_ridge"
+          }
+        },
+        {
+          "properties": {
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TABLA_MEDIDAS.prediccion_gradient_boosting"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PVP de Gasolina y Ajustes de Modelos'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "spacing": [
+        {
+          "properties": {
+            "spaceAbovePlotArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
